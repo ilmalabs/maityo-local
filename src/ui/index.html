@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MAITYO Local</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main id="shell" aria-label="MAITYO Local">
+    <div id="collapsed" hidden>
+      <button type="button" id="restore" title="Open MAITYO Local · Drag to move" aria-label="Open MAITYO Local"></button>
+    </div>
+    <div id="surface">
+      <header class="drag">
+        <div class="brand"><img src="maityo-app-icon.svg" alt="">MAITYO <small>Local</small></div>
+        <span class="spacer"></span>
+        <button id="workflows" data-icon="flow" aria-label="Workflows" title="Workflows"></button>
+        <button id="help" data-icon="help" aria-label="Commands and shortcuts" title="Commands and shortcuts"></button>
+        <button id="settings" data-icon="sliders" aria-label="Settings" title="Settings"></button>
+        <button id="compact" data-icon="compact" aria-label="Compact bar" title="Compact bar"></button>
+        <button id="minimize" data-icon="minus" aria-label="Collapse to orb" title="Collapse to orb"></button>
+        <button id="hide" data-icon="close" aria-label="Hide window" title="Hide window"></button>
+      </header>
+      <div id="scroll">
+        <section id="home">
+          <div id="hero"><div id="sphere"><canvas width="440" height="360"></canvas></div></div>
+          <h1>What can I do for you?</h1>
+          <p class="muted sub">Talk or type. You’re in control.</p>
+          <div class="quick">
+            <button id="connect"><i data-icon="window"></i>Link window</button>
+            <button id="practice"><i data-icon="pointer"></i>Practice</button>
+            <button id="create"><i data-icon="stack"></i>Make a file</button>
+          </div>
+        </section>
+        <div id="subhead" hidden>
+          <button id="back" data-icon="back" title="Go back" aria-label="Go back"></button>
+          <h2></h2><span class="spacer"></span><div id="extra"></div>
+        </div>
+        <section id="page"></section>
+        <section id="live" hidden>
+          <video id="stream" autoplay muted playsinline></video>
+          <div><strong>Live window</strong><p id="seen">Reading locally…</p></div>
+          <button id="endVision">End view</button>
+          <div id="visual-tools" class="row"></div>
+          <p id="caption" aria-live="polite" hidden></p>
+        </section>
+        <section id="response" aria-live="polite" hidden></section>
+      </div>
+      <footer>
+        <div class="composer" id="composer">
+          <div id="words" hidden></div>
+          <div class="input">
+            <textarea id="ask" autofocus rows="1" maxlength="4000" placeholder="Ask or give a command…" aria-label="Type a command" spellcheck="false"></textarea>
+            <button id="mic" aria-label="Start voice" title="Start voice" data-icon="mic"></button>
+            <button id="send" aria-label="Run command" title="Run command" data-icon="up" hidden></button>
+          </div>
+          <div class="tools">
+            <button id="scope" title="Choose a window"><i data-icon="screen"></i><span>No window linked</span><i data-icon="down"></i></button>
+            <span class="spacer"></span>
+            <button id="model"><i data-icon="chip"></i><span>Local models</span></button>
+            <button id="stop" title="Stop and disconnect" hidden><i data-icon="stop"></i>Stop</button>
+          </div>
+        </div>
+        <div id="notice" role="status" hidden></div>
+        <div id="bottom" class="drag">
+          <span id="indicator"><i></i><span>On device</span></span>
+          <span class="spacer"></span><span id="shortcut"></span>
+        </div>
+      </footer>
+    </div>
+  </main>
+</body>
+</html>

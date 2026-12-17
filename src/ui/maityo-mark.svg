@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">MAITYO symbol</title>
+  <desc id="desc">A folded geometric M with a Y shaped opening, representing Make it yours.</desc>
+  <path fill="#11110F" fill-rule="evenodd" d="M72 72 256 188 440 72v368l-152-48v-96l-32 20-32-20v96L72 440V72Zm82 104 102 64 102-64v50l-74 47v119h-56V273l-74-47v-50Z"/>
+  <path fill="#4655FF" d="m274 177 166-105v68l-135 85-49-31 18-17Z"/>
+</svg>

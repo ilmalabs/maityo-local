@@ -1,0 +1,26 @@
+packages:
+  - '.'
+supportedArchitectures:
+  os: [ darwin, win32 ]
+  cpu: [ arm64, x64 ]
+ignoredOptionalDependencies:
+  - '@node-llama-cpp/win-x64-cuda'
+  - '@node-llama-cpp/win-x64-cuda-ext'
+  - '@node-llama-cpp/win-arm64'
+  - '@node-llama-cpp/mac-x64'
+  - 'sherpa-onnx-darwin-x64'
+  - 'sherpa-onnx-win-arm64'
+allowBuilds:
+  electron: false
+  node-llama-cpp: false
+  sherpa-onnx-node: false
+  esbuild: false
+nodeLinker: hoisted
+overrides:
+  # Only build portable directories. Squirrel's installer is never used.
+  'app-builder-lib>electron-builder-squirrel-windows': '-'
+  'tar@<8.0.2': '8.1.8'
+  'pptxgenjs@4.0.1>image-size': '2.3.0'
+  '@electron/asar@<4': '4.3.4'
+  'minimatch@>=7 <11.0.8': '11.0.13'
+  'semver@>=7.0.0 <7.8.6': '7.8.6'

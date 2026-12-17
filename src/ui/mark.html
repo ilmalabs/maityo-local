@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>MAITYO pointer</title>
+<style>
+body{margin:0;overflow:hidden;font:600 13px -apple-system,'Segoe UI',sans-serif}
+div{position:absolute;inset:41px 13px 13px;box-shadow:0 0 0 2px #fff9,0 0 16px #4655ff66;background:#4655ff15;border-radius:12px;border:3px solid #4655ff;animation:in .3s cubic-bezier(.2,.9,.25,1.25)}
+div.circle{border-radius:50%}
+div{inset:auto;box-sizing:border-box}
+div.underline{background:transparent;box-shadow:none;border:0;border-bottom:4px solid #4655ff;border-radius:0}
+div.arrow:before{content:"";width:12px;height:12px;background:#3645df;position:absolute;left:50%;top:calc(50% + (50% + 6px) * var(--side));transform:translate(-50%,-50%) rotate(45deg)}
+span{background:#3645df;color:white;display:block;margin:4px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:calc(100% - 44px);padding:6px 10px;border-radius:9px;width:max-content}
+span{position:absolute;z-index:1;max-width:calc(100% - 30px);margin:0}
+em{position:absolute;display:grid;place-items:center;box-sizing:border-box;width:22px;height:22px;transform:translate(-50%,-50%);border:1.5px solid white;background:#373ada;border-radius:50%;color:white;box-shadow:0 1px 3px #10193388;font:700 12px/1 -apple-system,'Segoe UI',sans-serif;font-variant-numeric:tabular-nums}
+@keyframes in{from{opacity:0;transform:scale(1.14)}}
+@media(prefers-reduced-motion:reduce){div{animation:none}}
+</style></head><body><span></span><div></div><script src="mark.js"></script></body></html>

@@ -1,0 +1,17 @@
+node_modules/
+.DS_Store
+out/
+.cache/
+evidence/
+brag-output/
+native/win/obj/
+native/win/bin/
+scripts/QAWindow/bin/
+scripts/QAWindow/obj/
+.env*
+*.log
+*.gguf
+*.onnx
+*.pem
+*.pfx
+*.p12

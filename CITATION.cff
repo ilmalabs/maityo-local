@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use MAITYO Local, please cite the version you tested."
+type: software
+title: "MAITYO Local"
+authors:
+  - name: "MAITYO Local contributors"
+repository-code: "https://github.com/ilmalabs/maityo-local"
+url: "https://github.com/ilmalabs/maityo-local"
+version: "0.2.0-preview.1"
+date-released: "2026-12-17"
+license: MIT
+abstract: >-
+  MAITYO Local is an open-source desktop assistant for reviewing text edits
+  and generating Word, PowerPoint, Excel, PDF and Markdown files on the
+  user's computer. It supports typed commands and optional local speech,
+  OCR and writing models. This release is a source-only developer preview.
+keywords:
+  - on-device AI
+  - local-first software
+  - document generation
+  - desktop accessibility
+  - human-in-the-loop editing

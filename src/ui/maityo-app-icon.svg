@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">MAITYO app icon</title>
+  <desc id="desc">The MAITYO symbol in white on a cobalt application tile.</desc>
+  <rect width="512" height="512" rx="112" fill="#4655FF"/>
+  <path fill="#FFFFFF" fill-rule="evenodd" d="M105 105 256 200l151-95v302l-125-39v-79l-26 16-26-16v79l-125 39V105Zm67 85 84 53 84-53v41l-61 38v98h-46v-98l-61-38v-41Z"/>
+</svg>
