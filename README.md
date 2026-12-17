@@ -2,13 +2,17 @@
 
 **An open-source, on-device desktop assistant for working with text in one window at a time.** Pick a paragraph, review an edit and save the approved text as Word, PowerPoint, Excel, PDF and Markdown in one ZIP. No account or API key is required.
 
-[Build from source](docs/BUILD.md) · [Try a real example](docs/EXAMPLE.md) · [Offline use and privacy](docs/FAQ.md) · [Test results](docs/REVIEW.md) · [Contribute](CONTRIBUTING.md)
+**[Download for Mac · Apple silicon](https://github.com/ilmalabs/maityo-local/releases/download/v0.2.0-preview.1/MAITYO-Local-0.2.0-preview.1-mac-arm64.dmg)**　 **[Windows x64 · testing preview](https://github.com/ilmalabs/maityo-local/releases/download/v0.2.0-preview.1/MAITYO-Local-0.2.0-preview.1-setup-x64.exe)**　 [Source ZIP](https://github.com/ilmalabs/maityo-local/releases/download/v0.2.0-preview.1/MAITYO-Local-0.2.0-preview.1-source.zip)　 [Checksums](https://github.com/ilmalabs/maityo-local/releases/download/v0.2.0-preview.1/SHA256SUMS.txt)
 
-[![Animated demo: review a shorter paragraph, approve once and export five matching files.](docs/preview.gif)](docs/EXAMPLE.md)
+[0.2.0-preview.1](https://github.com/ilmalabs/maityo-local/releases/tag/v0.2.0-preview.1) · macOS 14+ and Windows 11 x64 · [Ilma Labs](https://ilmalabs.com/) · [MAITYO online](https://maityo.com/?utm_source=github&utm_medium=readme&utm_campaign=local)
 
-**[Downloads & checksums](https://github.com/ilmalabs/maityo-local/releases) · [Transcript](docs/EXAMPLE.md) · [MAITYO on the web](https://maityo.com/?utm_source=github&utm_medium=readme&utm_campaign=local) · [Ilma Labs](https://ilmalabs.com/)**
+The Mac app and DMG are signed and notarized. The Windows installer is signed, but has not yet been run on a Windows PC. [Verify your download](docs/RELEASE.md) · [Windows checklist](docs/WINDOWS.md)
 
-**Developer preview 0.2.0-preview.1 by [Ilma Labs](https://github.com/ilmalabs).** Tested on Apple Silicon. Windows 11 x64 is a cross-built target awaiting [on-device validation](docs/WINDOWS.md). This independent project does not include unattended control or paid MAITYO services.
+https://github.com/user-attachments/assets/bc65be15-b5c9-4737-8337-ac553e884d5e
+
+[Watch the 24-second demo](https://github.com/ilmalabs/maityo-local/releases/download/v0.2.0-preview.1/MAITYO-Local-24s.mp4) · [Vertical video](https://github.com/ilmalabs/maityo-local/releases/download/v0.2.0-preview.1/MAITYO-Local-24s-vertical.mp4) · [Transcript & credits](docs/EXAMPLE.md) · [Animated preview](docs/preview.gif)
+
+[Build from source](docs/BUILD.md) · [Offline use and privacy](docs/FAQ.md) · [Test results](docs/REVIEW.md) · [Contribute](CONTRIBUTING.md)
 
 ## When is an offline assistant a better fit?
 
@@ -85,8 +89,8 @@ From **Preferences → Voice & vision**:
 
 ## Installation and privacy
 
-- **Mac:** macOS 14 or later on Apple Silicon. The development script signs ad hoc only. Check the release notes for publisher signature, notarization status and archive hash. Never disable Gatekeeper.
-- **Windows:** target Windows 11 x64 with .NET Framework 4.8 or later. This is a cross-built target, not a tested Windows installer. Keep the executable with its resources. Do not run it elevated or bypass SmartScreen.
+- **Mac:** macOS 14 or later on Apple silicon. Open the [notarized DMG](https://github.com/ilmalabs/maityo-local/releases/download/v0.2.0-preview.1/MAITYO-Local-0.2.0-preview.1-mac-arm64.dmg) and drag MAITYO Local to Applications. The separate development script only signs ad hoc. Keep Gatekeeper enabled.
+- **Windows:** Windows 11 x64 with .NET Framework 4.8 or later. The [signed setup EXE](https://github.com/ilmalabs/maityo-local/releases/download/v0.2.0-preview.1/MAITYO-Local-0.2.0-preview.1-setup-x64.exe) targets a standard account. Only static checks have been completed; [validation on Windows](docs/WINDOWS.md) is pending. Do not run elevated or bypass SmartScreen.
 - Microphone, window control and optional live reading are separate. macOS may require granting Accessibility for the relevant app or helper, plus Screen Recording only if you start live reading. Only grant what you actually use. Windows uses UI Automation on ordinary windows. Avoid accounts, passwords, financial apps and confidential windows. Detection can miss protected content.
 - Built-in speech and OCR run locally. There is no app conversation log or cloud inference fallback. After separate consent, a local extension may receive images or audio and has its own data handling. Notes, appearance, saved workflow names and steps, models, OS-managed app data and exports can persist. **Writing preferences and workflow definitions are plain text.** Leave secrets out. Chat and draft text remain in process memory until replaced or quit. This is not a forensic erasure guarantee.
 - Data directory: macOS `~/Library/Application Support/MAITYO Local`, Windows `%APPDATA%\MAITYO Local`. Weights are under `models`. Switch to Built-in only and quit before manually removing a model you no longer want. An invalid checksum blocks model loading.
@@ -108,7 +112,7 @@ The recommendation tops out at 9B for Apple Silicon, 4B for a Windows NVIDIA/AMD
 
 ## When you want an online workspace
 
-[MAITYO on the web](https://maityo.com/) is a separate hosted product for documents, presentations, spreadsheets, websites, apps and media. You do not need it to run MAITYO Local.
+[MAITYO on the web](https://maityo.com/) is a separate hosted product for documents, presentations, spreadsheets, websites, apps and media. You do not need it to run MAITYO Local. [Sign in to MAITYO](https://maityo.com/?auth=login) in your browser. This preview has no in-app login or stored MAITYO session.
 
 To continue a draft online, choose **Open in MAITYO** and review the prompt. Once confirmed, the app copies the displayed text to your clipboard and opens the website. You choose the workspace and paste it yourself. It does not upload the linked window, send your draft automatically or sync the files. Your device's clipboard settings may allow cross-device sync. [Read the handoff code](src/application.mjs).
 

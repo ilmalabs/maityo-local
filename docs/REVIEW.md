@@ -1,6 +1,8 @@
 # MAITYO Local · 0.2.0-preview.1
 
-**Evaluation: 16 December 2026. Decision: suitable for supervised Mac testing, not a public binary release.** The app is an independent local companion. It is not a drop-in replacement for Skydive or an unattended agent. No cloud account is needed.
+**17 December 2026 · [Signed testing preview](RELEASE.md).** The Mac and Windows installers are available. Native testing has been on Apple silicon only. This is an independent local companion, not a drop-in replacement for Skydive or an unattended agent. No cloud account is needed.
+
+The clean source suite passed 66 tests. We compared anonymous downloads against the release hashes. Signing and notarization establish provenance, not a guarantee of safety or compatibility. The earlier evidence below describes the development builds that preceded the installer checks.
 
 ## 17 December 2026 · Source preview recheck
 
@@ -38,10 +40,10 @@ Both modes recognized 6/6 Stop samples and produced no command from the 24 neutr
 
 The strict first-set verbatim test returns nonzero. Examples of misses include “scroll up”, “click bold”, and “make a spreadsheet”. An unrecognized phrase is not permission to click. The first partial transcript appeared after about 0.82–0.85 seconds of supplied audio on average, not a wall-clock response benchmark. A separate Web Audio exercise routed generated samples through the real audio worklet, reached an edit review, stopped by voice and verified the track had ended without applying the edit. Use the visible Stop button or keyboard as a fallback.
 
-## Before distributing signed installers
+## Before calling the preview stable
 
 1. Run the [Windows checklist](WINDOWS.md) in a normal logged-in session on x64 hardware. Verify scaling, UI Automation, media, low-memory handling and CPU fallback. Do not rely on cross-compilation as an acceptance test.
 2. Test physical mics with real accents, background voices and speaker feedback. Recheck real apps, revoking permissions, lock/suspend, multiple monitors, battery use and low-memory pressure. Benchmark the other model tiers before making performance claims.
 3. Inspect all data flows under network isolation and capture traffic in a controlled test. This is not an independent privacy or security audit. Model downloads and a user-triggered browser handoff require a connection. Test the optional vision extensions on real local servers and validate service logging, retention, permissions and performance before advertising them.
-4. Review trademarks and dependency/model terms, native helpers, signed updates, permissions and publisher identity. Use Developer ID with hardened runtime, sign nested Mac code, notarize and staple; sign Windows binaries and installers. Verify clean downloads on both platforms. No bypass instructions.
+4. Recheck licenses, native helpers, permissions, publisher identity and the update path. Repeat the [installer checks](RELEASE.md) on clean computers. Don't bypass system warnings.
 5. Keep connected MAITYO a separate opt-in product path. This preview has only a confirmed copy and browser handoff, not authentication, paid entitlements, direct upload or billing.

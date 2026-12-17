@@ -2,6 +2,8 @@
 
 This is the text companion to the 24-second **MAITYO Local** demo by Ilma Labs. The outdoor journal is a fictional example built into [Practice](../src/pad.mjs). No external document, sign-in, microphone or writing model is needed after [setup](BUILD.md).
 
+[Play on GitHub](https://github.com/ilmalabs/maityo-local/releases/tag/v0.2.0-preview.1) · [Landscape MP4](https://github.com/ilmalabs/maityo-local/releases/download/v0.2.0-preview.1/MAITYO-Local-24s.mp4) · [Vertical MP4](https://github.com/ilmalabs/maityo-local/releases/download/v0.2.0-preview.1/MAITYO-Local-24s-vertical.mp4)
+
 ## Follow the demo
 
 | Time | On screen | Try it yourself |

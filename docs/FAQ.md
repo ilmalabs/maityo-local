@@ -1,6 +1,6 @@
 # MAITYO Local: offline use, privacy and compatibility
 
-**MAITYO Local** is the open-source desktop project published by [Ilma Labs](https://github.com/ilmalabs). This page describes **0.2.0-preview.1**, a source release. [Start with the demo](EXAMPLE.md) or [build the app](BUILD.md).
+**MAITYO Local** is the open-source desktop project published by [Ilma Labs](https://ilmalabs.com/). This page describes **0.2.0-preview.1**, a signed [testing preview](RELEASE.md). [Start with the demo](EXAMPLE.md) or [build the app](BUILD.md).
 
 ## Can I use a desktop assistant without a subscription or API key?
 
@@ -37,7 +37,7 @@ No. One approved text feeds five local layouts. A spreadsheet is a tracker, not 
 
 ## Which computers are supported?
 
-Testing so far is on Apple Silicon. Build for macOS 14 or newer with Xcode Command Line Tools. The Windows 11 x64 helper and package have been cross-built; [real Windows validation](WINDOWS.md) is pending. Only use builds and checksums listed in [Ilma Labs releases](https://github.com/ilmalabs/maityo-local/releases). Linux, Intel Macs and mobile are not targets of this preview.
+The [Mac download](https://github.com/ilmalabs/maityo-local/releases/download/v0.2.0-preview.1/MAITYO-Local-0.2.0-preview.1-mac-arm64.dmg) requires macOS 14 or newer on Apple silicon. Only developers building from source need Xcode Command Line Tools. The [Windows 11 x64 installer](https://github.com/ilmalabs/maityo-local/releases/download/v0.2.0-preview.1/MAITYO-Local-0.2.0-preview.1-setup-x64.exe) has been cross-built and signed; [real Windows validation](WINDOWS.md) is pending. [Verify the files](RELEASE.md) before running. Linux, Intel Macs and mobile are not targets of this preview.
 
 ## What is stored?
 
