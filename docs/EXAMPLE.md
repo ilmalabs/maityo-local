@@ -10,7 +10,7 @@ This is the text companion to the 24-second **MAITYO Local** demo by Ilma Labs. 
 | 0:03 | Pick a paragraph | In **Practice**, choose **Show numbers**. Pick **4 · Paragraph 2** while the badges are visible. If they disappear, show numbers again. |
 | 0:08 | Review the edit | Choose **Shorten it**. Check the proposed wording. **Cancel** leaves it alone; **Apply once** changes it. |
 | 0:12 | Save all five | Select **Make a file → All**. Check the source text. Choose **Save ZIP** and pick a folder. |
-| 0:16 | Field Notes.zip | Extract the archive. The five colored folders in the film illustrate the file formats, not an additional screen. |
+| 0:16 | Field Notes.zip | Extract the archive. The five colored cards in the film illustrate the file formats, not an additional screen. |
 | 0:20 | MAITYO Local | Read [what works offline](FAQ.md) before connecting a real window. |
 
 ## What should change?

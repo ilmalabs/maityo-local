@@ -45,4 +45,4 @@ Saved preferences, workflows, downloaded models, OS-managed data and exports can
 
 ## Is this the hosted MAITYO product?
 
-No. The local project is separate from hosted MAITYO. The local app does not include the cloud backend, paid credits, connected account access or automatic workspace sync. The original code is [MIT licensed](../LICENSE); brand assets, dependencies and third-party models have [separate terms](../THIRD_PARTY.md).
+No. The local project is separate from [hosted MAITYO](https://maityo.com/). The local app does not include the cloud backend, paid credits, connected account access or automatic workspace sync. The original code is [MIT licensed](../LICENSE); brand assets, dependencies and third-party models have [separate terms](../THIRD_PARTY.md).

@@ -89,6 +89,12 @@ The app uses physical memory, free disk and a conservative accelerator check. Mi
 
 The recommendation tops out at 9B for Apple Silicon, 4B for a Windows NVIDIA/AMD Vulkan candidate, and 2B for CPU-first machines. The 27B option is manual and untested. A new installation needs the exact weight size plus 2 GiB free. Weights are not included in the app ZIP. Download, digest check, cancellation and retry are built in; if the connection drops, the current download tries to resume up to twice. The host must return the exact requested range. A manual retry after cancellation or quitting starts over. See [the pinned catalog](src/catalog.json) and [notices](THIRD_PARTY.md).
 
+## When you want an online workspace
+
+[MAITYO on the web](https://maityo.com/) is a separate hosted product for documents, presentations, spreadsheets, websites, apps and media. You do not need it to run MAITYO Local.
+
+To continue a draft online, choose **Open in MAITYO** and review the prompt. Once confirmed, the app copies the displayed text to your clipboard and opens the website. You choose the workspace and paste it yourself. It does not upload the linked window, send your draft automatically or sync the files. Your device's clipboard settings may allow cross-device sync. [Read the handoff code](src/application.mjs).
+
 ## Build and test
 
 See [BUILD.md](docs/BUILD.md) for clean setup and [REVIEW.md](docs/REVIEW.md) for test evidence, benchmarks and limitations. [Product comparison and engineering decisions](docs/RESEARCH.md).
