@@ -4,9 +4,26 @@
 
 [Build from source](docs/BUILD.md) · [Try a real example](docs/EXAMPLE.md) · [Offline use and privacy](docs/FAQ.md) · [Test results](docs/REVIEW.md) · [Contribute](CONTRIBUTING.md)
 
-![MAITYO Local: one brief, five files, on your computer.](docs/one-brief.png)
+[![Animated demo: review a shorter paragraph, approve once and export five matching files.](docs/preview.gif)](docs/EXAMPLE.md)
 
-**Developer preview 0.2.0-preview.1 by [Ilma Labs](https://github.com/ilmalabs).** Source only. Tested on Apple Silicon. Windows 11 x64 is a cross-built target awaiting [on-device validation](docs/WINDOWS.md). No signed installers, unattended control or paid MAITYO services are included.
+**[Downloads & checksums](https://github.com/ilmalabs/maityo-local/releases) · [Transcript](docs/EXAMPLE.md) · [MAITYO on the web](https://maityo.com/?utm_source=github&utm_medium=readme&utm_campaign=local) · [Ilma Labs](https://ilmalabs.com/)**
+
+**Developer preview 0.2.0-preview.1 by [Ilma Labs](https://github.com/ilmalabs).** Tested on Apple Silicon. Windows 11 x64 is a cross-built target awaiting [on-device validation](docs/WINDOWS.md). This independent project does not include unattended control or paid MAITYO services.
+
+## When is an offline assistant a better fit?
+
+Imagine a launch date changes while you're on a flight. Edit the paragraph once and make the new memo, slides, tracker, PDF and Markdown together. After setup, these exports use local templates, with no sign-in, API key, internet connection or writing model. You still review the facts. Setup and optional model downloads require a connection.
+
+### MAITYO Local vs OpenAI Skydive, Claude Cowork and Google Gemini
+
+| Tool | Choose it for | How you work |
+| --- | --- | --- |
+| **[MAITYO Local](docs/EXAMPLE.md)** | Reviewing a short brief offline and exporting five matching files. | Try Practice without desktop access. Link one supported window for reviewed actions. Inspect or change the MIT-licensed code. |
+| [OpenAI Skydive](https://help.openai.com/en/articles/20001745-using-skydive-on-your-mac) | Real-time guidance while you work on a Mac. | Ask ChatGPT by voice or text to point out a control or carry out a task, subject to your permissions. |
+| [Anthropic Claude Cowork](https://support.claude.com/en/articles/14128542-let-claude-use-your-computer-in-cowork) | Delegating multi-step desktop work across supported apps. | Give Claude access to selected apps. Its computer-use feature can use screenshots to navigate. |
+| [Google Gemini](https://support.google.com/gemini/answer/18956635?hl=en) | Working across Mac apps and [creating files in Gemini chats](https://support.google.com/gemini/answer/13275745?hl=en). | Grant access to the apps where Gemini should navigate menus, click, type and scroll. |
+
+Workflow comparison based on product guides reviewed 17 December 2026. Not a speed or security benchmark. MAITYO Local is independent of OpenAI, Anthropic and Google. [Limits and safety model](docs/RESEARCH.md) · [What stays on this computer?](docs/FAQ.md)
 
 ## Try it on your computer
 
@@ -68,8 +85,8 @@ From **Preferences → Voice & vision**:
 
 ## Installation and privacy
 
-- **Mac:** macOS 14 or later on Apple Silicon. The local archive has an ad-hoc signature only. It is not notarized. Prefer building from reviewed source for external testing. Don't disable Gatekeeper.
-- **Windows:** target Windows 11 x64 with .NET Framework 4.8 or later. Extract the full folder and keep the executable with its resources. This is an unsigned, cross-built preview, not a tested Windows installer. Do not run it elevated.
+- **Mac:** macOS 14 or later on Apple Silicon. The development script signs ad hoc only. Check the release notes for publisher signature, notarization status and archive hash. Never disable Gatekeeper.
+- **Windows:** target Windows 11 x64 with .NET Framework 4.8 or later. This is a cross-built target, not a tested Windows installer. Keep the executable with its resources. Do not run it elevated or bypass SmartScreen.
 - Microphone, window control and optional live reading are separate. macOS may require granting Accessibility for the relevant app or helper, plus Screen Recording only if you start live reading. Only grant what you actually use. Windows uses UI Automation on ordinary windows. Avoid accounts, passwords, financial apps and confidential windows. Detection can miss protected content.
 - Built-in speech and OCR run locally. There is no app conversation log or cloud inference fallback. After separate consent, a local extension may receive images or audio and has its own data handling. Notes, appearance, saved workflow names and steps, models, OS-managed app data and exports can persist. **Writing preferences and workflow definitions are plain text.** Leave secrets out. Chat and draft text remain in process memory until replaced or quit. This is not a forensic erasure guarantee.
 - Data directory: macOS `~/Library/Application Support/MAITYO Local`, Windows `%APPDATA%\MAITYO Local`. Weights are under `models`. Switch to Built-in only and quit before manually removing a model you no longer want. An invalid checksum blocks model loading.

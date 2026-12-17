@@ -33,7 +33,7 @@ async function zip(label,build){
   console.log(results.at(-1))
 }
 const fixed=['.gitignore','package.json','pnpm-lock.yaml','pnpm-workspace.yaml','README.md','THIRD_PARTY.md','LICENSE',
-  'CITATION.cff','CONTRIBUTING.md','SECURITY.md','docs/one-brief.png','docs/practice-review.png',
+  'CITATION.cff','CONTRIBUTING.md','SECURITY.md','docs/one-brief.png','docs/practice-review.png','docs/preview.gif',
   'native/mac/main.swift','native/win/LocalWindow.csproj','native/win/LocalWindow.cs','native/win/packages.lock.json',
   'scripts/Fixture.swift','scripts/QAWindow/Fixture.csproj','scripts/QAWindow/Fixture.cs','scripts/QAWindow/packages.lock.json']
 const groups=['src','src/ui','licenses','scripts','tests','docs']

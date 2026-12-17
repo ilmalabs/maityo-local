@@ -38,3 +38,5 @@ After **Apply once**:
 Check **June 8**, **$24** and **pocket map** in each file, then search for **delighted**. It should be gone. The export reuses one text snapshot; it doesn't invent five different analyses or keep the files synchronized after saving.
 
 [Export code](../src/office.mjs) · [Format tests](../tests/office.test.mjs) · [Back to the project](../README.md)
+
+Music in the separate 24-second film: [Sascha Ende](https://ende.app/), “Happy Beats / Business Moves Vol. 12” ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); excerpt, trimmed and mixed). Sound effects: [Kenney](https://kenney.nl/), CC0. The code license does not relicense that music. The silent preview uses MAITYO artwork and a fictional example.

@@ -5,6 +5,7 @@ import {Broker} from './broker.mjs'
 import {visualItems} from './vision.mjs'
 import {numbered} from './navigation.mjs'
 import {frameId,fresh,maxFrameAge} from './frames.mjs'
+import {canStartCapture,screenGrantMs} from './session-guard.mjs'
 import {sensitive} from './intent.mjs'
 
 const within=(p,r)=>p.x>=r.x&&p.x<=r.x+r.width&&p.y>=r.y&&p.y<=r.y+r.height
@@ -106,18 +107,18 @@ export class Desktop {
     const serial=this.serial,capture=this.capture
     const {id}=await this.broker.request({op:'capture'})
     if(!id || this.serial!==serial||this.capture!==capture || !/^\d+$/.test(id))return false
-    this.ticket={id,serial,until:Date.now()+4000,capture:this.capture}
+    this.ticket={id,serial,until:Date.now()+screenGrantMs,capture:this.capture}
     return true
   }
   async beginCapture(){
     const gate=this.ticket
     this.ticket=null
-    if(!gate||Date.now()>gate.until||gate.serial!==this.serial) return null
+    if(!canStartCapture(gate,this))return null
     const sources=await desktopCapturer.getSources({types:['window'],thumbnailSize:{width:0,height:0},fetchWindowIcons:false})
     const matches=sources.filter(s=>s.id.split(':')[1]===gate.id)
-    if(matches.length!==1||this.serial!==gate.serial||gate.capture!==this.capture)return null
+    if(matches.length!==1||!canStartCapture(gate,this))return null
     const {id}=await this.broker.request({op:'capture'})
-    if(this.serial!==gate.serial||gate.capture!==this.capture||id!==gate.id)return null
+    if(!canStartCapture(gate,this)||id!==gate.id)return null
     this.streaming=true
     this.emit('vision',{on:true,count:0,session:this.capture})
     return matches[0]

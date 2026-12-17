@@ -37,7 +37,7 @@ No. One approved text feeds five local layouts. A spreadsheet is a tracker, not 
 
 ## Which computers are supported?
 
-Testing so far is on Apple Silicon. Build for macOS 14 or newer with Xcode Command Line Tools. The Windows 11 x64 helper and package have been cross-built; [real Windows validation](WINDOWS.md) is pending. There is no signed installer in this release. Linux, Intel Macs and mobile are not targets of this preview.
+Testing so far is on Apple Silicon. Build for macOS 14 or newer with Xcode Command Line Tools. The Windows 11 x64 helper and package have been cross-built; [real Windows validation](WINDOWS.md) is pending. Only use builds and checksums listed in [Ilma Labs releases](https://github.com/ilmalabs/maityo-local/releases). Linux, Intel Macs and mobile are not targets of this preview.
 
 ## What is stored?
 

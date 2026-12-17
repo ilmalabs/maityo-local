@@ -2,7 +2,11 @@
 
 **Evaluation: 16 December 2026. Decision: suitable for supervised Mac testing, not a public binary release.** The app is an independent local companion. It is not a drop-in replacement for Skydive or an unattended agent. No cloud account is needed.
 
-## Evidence from this build cycle
+## 17 December 2026 · Source preview recheck
+
+The source preview adds session and file-safety tests. The Mac smoke run used an isolated profile, a synthetic window and no writing model. It exercised selection, OCR, duplicate approvals, protected controls, cancel, undo and the five local export formats. No real microphone or private document was used. The first repackaged run timed out on its initial permission probe; the retry passed. Read-only status queries now get the same 15 seconds as window listings. The 4.8-second action timeout is unchanged. These checks do not certify a signed installer or substitute for an independent security review.
+
+## Evidence from the 16 December build cycle
 
 | Check | What happened |
 | --- | --- |

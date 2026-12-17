@@ -40,7 +40,10 @@ export class Broker {
     const child=this.child
     const send=()=>new Promise((resolve,reject)=>{
       if(this.child!==child) return reject(Error('Ended.'))
-      const timer=setTimeout(()=>{this.close();this.onLost()},msg.op==='list'?15000:4800)
+      // First launch may include OS validation of the helper and permission probes.
+      // Allow startup time only for discovery, never for an approved action.
+      const discovery=msg.op==='status'||msg.op==='list'
+      const timer=setTimeout(()=>{this.close();this.onLost()},discovery?15000:4800)
       this.waiting={resolve,reject,timer}
       child.stdin.write(JSON.stringify(msg)+'\n')
     })

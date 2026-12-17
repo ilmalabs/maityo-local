@@ -2,7 +2,8 @@ import {app,BrowserWindow,Menu,Tray,ipcMain,protocol,screen,session,globalShortc
   nativeImage,clipboard,powerMonitor} from 'electron'
 import {join,extname} from 'node:path'
 import {fileURLToPath} from 'node:url'
-import {readFile,writeFile} from 'node:fs/promises'
+import {readFile} from 'node:fs/promises'
+import {canStartCapture,saveReviewedFile,sessionGuard} from './session-guard.mjs'
 import {Pilot} from './pilot.mjs'
 import {Machine} from './machine.mjs'
 import {Workflows} from './workflows.mjs'
@@ -124,11 +125,12 @@ export async function launch({qa=false}={}){
     if(pilot.view.looking){pilot.invalidate();pilot.report('idle','Image question stopped.')}
   }})
   const mainFrame=e=>safe(panel)&&e.sender===panel.webContents && e.senderFrame===panel.webContents.mainFrame && e.senderFrame.url===home
+  const panelReady=()=>active&&safe(panel)&&!hidden&&!collapsed&&panel.isVisible()&&panel.webContents.getURL()===home
   const common=session.defaultSession
   function hasGrant(c,kind){
-    if(!safe(panel)||c!==panel.webContents||c.getURL()!==home||hidden||collapsed)return false
-    if(kind==='media')return !qa&&grant>0&&Date.now()<=grant
-    if(kind==='display-capture')return !!desktop.key&&desktop.ticket?.serial===desktop.serial&&Date.now()<=desktop.ticket.until
+    if(!panelReady()||c!==panel.webContents)return false
+    if(kind==='media')return !qa&&!!machine.ear&&grant>0&&Date.now()<=grant
+    if(kind==='display-capture')return canStartCapture(desktop.ticket,desktop)
     return false
   }
   common.setPermissionCheckHandler(hasGrant)
@@ -138,7 +140,7 @@ export async function launch({qa=false}={}){
     answer(!!allowed)
   })
   common.setDisplayMediaRequestHandler(async (req,answer)=>{
-    if(req.frame!==panel.webContents.mainFrame||!req.videoRequested||req.audioRequested||!req.userGesture) return answer({})
+    if(!panelReady()||req.frame!==panel.webContents.mainFrame||!req.videoRequested||req.audioRequested||!req.userGesture) return answer({})
     try{
       const source=await desktop.beginCapture()
       answer(source?{video:source}:{})
@@ -309,21 +311,19 @@ export async function launch({qa=false}={}){
       }
       case 'cancelDownload':machine.downloadJob?.abort();return
       case 'export':{
+        const current=sessionGuard(desktop,pilot,panelReady)
         const p=plan(arg)
         const file=filename(p)
         const target=await dialog.showSaveDialog(panel,{title:'Save a local file',defaultPath:file,
           filters:[{name:p.format.toUpperCase(),extensions:[p.format]}]})
-        if(target.canceled)return false
-        if(extname(target.filePath).toLowerCase()!=='.'+p.format) throw Error('Please keep the file extension.')
-        const buffer=await render(p,printPDF)
-        await writeFile(target.filePath,buffer,{mode:0o600})
-        return true
+        return await saveReviewedFile(target,p.format,()=>render(p,printPDF),current)
       }
       case 'handoff':{
         if(typeof arg!=='string'||!arg.trim()||arg.length>14500)return
+        const current=sessionGuard(desktop,pilot,panelReady)
         const r=await dialog.showMessageBox(panel,{type:'question',buttons:['Cancel','Copy and open MAITYO'],defaultId:0,cancelId:0,
           message:'Move this draft to MAITYO?',detail:'Copies the displayed text to your clipboard and opens maityo.com. Paste it yourself in the workspace you choose. Nothing is uploaded automatically. Your clipboard may sync across your devices.'})
-        if(r.response===1&&!qa){
+        if(r.response===1&&current()&&!qa){
           stop();clipboard.writeText(arg)
           await shell.openExternal('https://maityo.com/')
         }
