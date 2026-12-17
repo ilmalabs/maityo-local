@@ -14,6 +14,12 @@ https://github.com/user-attachments/assets/bc65be15-b5c9-4737-8337-ac553e884d5e
 
 [Build from source](docs/BUILD.md) · [Offline use and privacy](docs/FAQ.md) · [Test results](docs/REVIEW.md) · [Contribute](CONTRIBUTING.md)
 
+### Guides in 20 languages
+
+[English](docs/guide-en.md) · [한국어](docs/guide-ko.md) · [日本語](docs/guide-ja.md) · [简体中文](docs/guide-zh-cn.md) · [繁體中文](docs/guide-zh-tw.md) · [Español](docs/guide-es.md) · [Français](docs/guide-fr.md) · [Deutsch](docs/guide-de.md) · [Português](docs/guide-pt-br.md) · [हिन्दी](docs/guide-hi.md) · [العربية](docs/guide-ar.md) · [Bahasa Indonesia](docs/guide-id.md) · [Tiếng Việt](docs/guide-vi.md) · [Русский](docs/guide-ru.md) · [Italiano](docs/guide-it.md) · [Nederlands](docs/guide-nl.md) · [Türkçe](docs/guide-tr.md) · [Polski](docs/guide-pl.md) · [বাংলা](docs/guide-bn.md) · [ไทย](docs/guide-th.md)
+
+The guides are translated. This preview’s interface and commands are in English. [Web sign-in](https://maityo.com/?auth=login) is optional and separate from this app.
+
 ## When is an offline assistant a better fit?
 
 Imagine a launch date changes while you're on a flight. Edit the paragraph once and make the new memo, slides, tracker, PDF and Markdown together. After setup, these exports use local templates, with no sign-in, API key, internet connection or writing model. You still review the facts. Setup and optional model downloads require a connection.
